@@ -1,0 +1,6 @@
+{
+  "name": "Six Eyes Cloud & DevOps Academy",
+  "description": "An interactive Gojo Satoru-themed Cloud Computing & DevOps study platform featuring full 4-unit lessons, interactive architecture labs, practice quizzes, AI class-note photo analysis, spaced-repetition flashcards, study streaks, motivational quotes, and ambient focus music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

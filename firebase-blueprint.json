@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private study progress, streak, and syllabus checklist for a signed-in learner.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "streakCount": {
+          "type": "number",
+          "description": "Current consecutive daily study streak."
+        },
+        "longestStreak": {
+          "type": "number",
+          "description": "Highest consecutive daily study streak achieved."
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD of the most recent study activity.",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "totalXp": {
+          "type": "number",
+          "description": "Total experience points earned from lessons, flashcards, and quizzes."
+        },
+        "studyMinutes": {
+          "type": "number",
+          "description": "Cumulative study minutes logged."
+        },
+        "checkedTopics": {
+          "type": "array",
+          "description": "IDs of checked-off course topics (bounded list)."
+        },
+        "completedUnits": {
+          "type": "array",
+          "description": "IDs of completed course units (bounded list)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "streakCount",
+        "longestStreak",
+        "lastStudyDate",
+        "totalXp",
+        "studyMinutes",
+        "checkedTopics",
+        "completedUnits",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Spaced-repetition study flashcard generated from notes or syllabus.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "description": "Associated course unit or custom notes deck.",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "notes"]
+        },
+        "question": {
+          "type": "string",
+          "description": "Front prompt of the flashcard.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "answer": {
+          "type": "string",
+          "description": "Back explanation/answer of the flashcard.",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "hint": {
+          "type": "string",
+          "description": "Optional short memory cue.",
+          "maxLength": 300
+        },
+        "sourceNoteId": {
+          "type": "string",
+          "description": "Optional ID of the AI-analyzed note that generated this card.",
+          "maxLength": 128
+        },
+        "masteryLevel": {
+          "type": "number",
+          "description": "Mastery level from 0 (new) to 5 (mastered)."
+        },
+        "nextReviewDate": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD when the card is next due.",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last review update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "unitId",
+        "question",
+        "answer",
+        "hint",
+        "sourceNoteId",
+        "masteryLevel",
+        "nextReviewDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Text lesson synthesized by AI from uploaded class note images (no raw images stored).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Lesson title extracted from notes.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "unitTag": {
+          "type": "string",
+          "description": "Course unit category tag.",
+          "maxLength": 40
+        },
+        "summary": {
+          "type": "string",
+          "description": "Concise synthesis of the uploaded notes.",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "keyConcepts": {
+          "type": "array",
+          "description": "Extracted core concept bullet strings (bounded <= 20)."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Step-by-step teaching walkthrough generated from the notes.",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "gojoTip": {
+          "type": "string",
+          "description": "Motivational study takeaway tip.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when note lesson was saved."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "unitTag",
+        "summary",
+        "keyConcepts",
+        "explanation",
+        "gojoTip",
+        "createdAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Recorded practice quiz attempt for tracking unit mastery.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "description": "Unit ID or 'all' for cumulative exam.",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "all"]
+        },
+        "score": {
+          "type": "number",
+          "description": "Percentage score from 0 to 100."
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "Number of questions answered."
+        },
+        "correctCount": {
+          "type": "number",
+          "description": "Number of questions answered correctly."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when attempt was recorded."
+        }
+      },
+      "required": [
+        "ownerId",
+        "unitId",
+        "score",
+        "totalQuestions",
+        "correctCount",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private learner profile, streak, XP, and checked course syllabus items."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "Flashcard" },
+      "description": "Spaced-repetition flashcards owned by the user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "StudyNote" },
+      "description": "AI-explained class note lessons saved by the user (text only)."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "QuizAttempt" },
+      "description": "Historical practice quiz scores for the user."
+    }
+  }
+}
